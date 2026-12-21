@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import CopyButton from "@/components/CopyButton";
 import { codecs, decode, encode, type CodecId } from "@/lib/codecs";
 import { dictionaries, type Lang } from "@/lib/i18n";
 
@@ -97,12 +98,16 @@ export default function Converter() {
         </label>
       </div>
 
-      <textarea id="text" value={text} onChange={(e) => handleText(e.target.value)} />
+      <div className="box box-text">
+        <textarea id="text" value={text} onChange={(e) => handleText(e.target.value)} />
+        <CopyButton value={text} label={t.copy} doneLabel={t.copied} />
+      </div>
 
       {needs && (
-        <p className="translation" aria-live="polite">
-          {cache[key] ?? (failed ? t.translateError : "...")}
-        </p>
+        <div className="translation">
+          <p aria-live="polite">{cache[key] ?? (failed ? t.translateError : "...")}</p>
+          <CopyButton value={cache[key] ?? ""} label={t.copy} doneLabel={t.copied} />
+        </div>
       )}
 
       <div className="head head-code">
@@ -115,13 +120,16 @@ export default function Converter() {
         </select>
       </div>
 
-      <textarea
-        id="bits"
-        value={code}
-        onChange={(e) => handleCode(e.target.value)}
-        aria-invalid={result?.status === "invalid"}
-        aria-describedby="message"
-      />
+      <div className="box box-code">
+        <textarea
+          id="bits"
+          value={code}
+          onChange={(e) => handleCode(e.target.value)}
+          aria-invalid={result?.status === "invalid"}
+          aria-describedby="message"
+        />
+        <CopyButton value={code} label={t.copy} doneLabel={t.copied} />
+      </div>
 
       <p id="message" aria-live="polite">{message}</p>
 

@@ -70,12 +70,18 @@ select {
   color: var(--green);
   background: #020c06;
   border: 1px solid var(--dim);
+  cursor: pointer;
 }
 
+.box { position: relative; }
+.box-text { grid-area: text; }
+.box-code { grid-area: bits; }
+
 textarea {
+  display: block;
   width: 100%;
   height: 340px;
-  padding: 1rem;
+  padding: 1rem 3.5rem 1rem 1rem;
   font: 1.15rem/1.6 var(--font-mono), monospace;
   color: var(--green);
   caret-color: var(--green);
@@ -89,17 +95,38 @@ textarea:focus {
   box-shadow: 0 0 16px rgb(57 255 106 / 0.45);
 }
 textarea[aria-invalid="true"] { border-color: var(--error); }
-textarea[aria-invalid="true"] ~ #message { color: var(--error); }
 
-#text { grid-area: text; }
-#bits { grid-area: bits; }
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--green);
+  background: #020c06;
+  border: 1px solid var(--dim);
+  cursor: pointer;
+}
+.copy:hover, .copy:focus-visible { border-color: var(--green); }
+.copy:disabled { opacity: 0.4; cursor: default; }
+.copy span:empty { display: none; }
+
 #message { grid-area: message; min-height: 1.5em; margin: 0; }
+.box:has([aria-invalid="true"]) ~ #message { color: var(--error); }
 
 .translation {
   grid-area: translation;
-  margin: 0;
-  padding: 0.75rem 1rem;
+  position: relative;
+  padding: 0.75rem 3.5rem 0.75rem 1rem;
+  min-height: 3.25rem;
   border-left: 3px solid var(--green);
+}
+.translation p {
+  margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

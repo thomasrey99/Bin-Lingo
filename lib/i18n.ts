@@ -7,6 +7,7 @@ export const dictionaries = {
     utf8: "Los bytes no forman un texto válido",
     translateTo: "Traducir a", noTranslate: "Sin traducir",
     translateError: "No se pudo traducir",
+    copy: "Copiar", copied: "¡Copiado!",
   },
   en: {
     name: "English", text: "Text", format: "Format",
@@ -16,6 +17,7 @@ export const dictionaries = {
     utf8: "The bytes do not form valid text",
     translateTo: "Translate to", noTranslate: "No translation",
     translateError: "Translation failed",
+    copy: "Copy", copied: "Copied!",
   },
   pt: {
     name: "Português", text: "Texto", format: "Formato",
@@ -25,6 +27,7 @@ export const dictionaries = {
     utf8: "Os bytes não formam um texto válido",
     translateTo: "Traduzir para", noTranslate: "Sem tradução",
     translateError: "Não foi possível traduzir",
+    copy: "Copiar", copied: "Copiado!",
   },
   ja: {
     name: "日本語", text: "テキスト", format: "形式",
@@ -34,6 +37,7 @@ export const dictionaries = {
     utf8: "バイト列が正しいテキストになりません",
     translateTo: "翻訳先", noTranslate: "翻訳しない",
     translateError: "翻訳できませんでした",
+    copy: "コピー", copied: "コピーしました",
   },
   de: {
     name: "Deutsch", text: "Text", format: "Format",
@@ -43,6 +47,7 @@ export const dictionaries = {
     utf8: "Die Bytes ergeben keinen gültigen Text",
     translateTo: "Übersetzen in", noTranslate: "Nicht übersetzen",
     translateError: "Übersetzung fehlgeschlagen",
+    copy: "Kopieren", copied: "Kopiert!",
   },
   it: {
     name: "Italiano", text: "Testo", format: "Formato",
@@ -52,6 +57,7 @@ export const dictionaries = {
     utf8: "I byte non formano un testo valido",
     translateTo: "Traduci in", noTranslate: "Non tradurre",
     translateError: "Traduzione non riuscita",
+    copy: "Copia", copied: "Copiato!",
   },
 };
 
