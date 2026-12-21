@@ -127,8 +127,8 @@ export default function Converter() {
 
       <footer>
         by Thomas Rey
-        <a href="https://TU-PORTFOLIO.com" target="_blank" rel="noopener noreferrer">portfolio</a>
-        <a href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener noreferrer">linkedin</a>
+        <a href="https://portfolio-thomas-sigma.vercel.app/es" target="_blank" rel="noopener noreferrer">portfolio</a>
+        <a href="https://www.linkedin.com/in/thomas-rey-39099021b/" target="_blank" rel="noopener noreferrer">linkedin</a>
       </footer>
     </main>
   );
