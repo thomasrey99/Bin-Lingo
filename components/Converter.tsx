@@ -99,7 +99,8 @@ export default function Converter() {
       </div>
 
       <div className="box box-text">
-        <textarea id="text" value={text} onChange={(e) => handleText(e.target.value)} />
+        <textarea id="text" value={text} placeholder={t.textPlaceholder}
+          onChange={(e) => handleText(e.target.value)} />
         <CopyButton value={text} label={t.copy} doneLabel={t.copied} />
       </div>
 
@@ -124,6 +125,7 @@ export default function Converter() {
         <textarea
           id="bits"
           value={code}
+          placeholder={t.codePlaceholder(t.formats[format])}
           onChange={(e) => handleCode(e.target.value)}
           aria-invalid={result?.status === "invalid"}
           aria-describedby="message"
@@ -135,8 +137,8 @@ export default function Converter() {
 
       <footer>
         by Thomas Rey
-        <a href="https://portfolio-thomas-sigma.vercel.app/es" target="_blank" rel="noopener noreferrer">portfolio</a>
-        <a href="https://www.linkedin.com/in/thomas-rey-39099021b/" target="_blank" rel="noopener noreferrer">linkedin</a>
+        <a href="https://TU-PORTFOLIO.com" target="_blank" rel="noopener noreferrer">portfolio</a>
+        <a href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener noreferrer">linkedin</a>
       </footer>
     </main>
   );

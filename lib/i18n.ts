@@ -8,6 +8,8 @@ export const dictionaries = {
     translateTo: "Traducir a", noTranslate: "Sin traducir",
     translateError: "No se pudo traducir",
     copy: "Copiar", copied: "¡Copiado!",
+    textPlaceholder: "Coloca tu texto",
+    codePlaceholder: (f: string) => `Coloca texto en ${f}`,
   },
   en: {
     name: "English", text: "Text", format: "Format",
@@ -18,6 +20,8 @@ export const dictionaries = {
     translateTo: "Translate to", noTranslate: "No translation",
     translateError: "Translation failed",
     copy: "Copy", copied: "Copied!",
+    textPlaceholder: "Enter your text",
+    codePlaceholder: (f: string) => `Enter text in ${f}`,
   },
   pt: {
     name: "Português", text: "Texto", format: "Formato",
@@ -28,6 +32,8 @@ export const dictionaries = {
     translateTo: "Traduzir para", noTranslate: "Sem tradução",
     translateError: "Não foi possível traduzir",
     copy: "Copiar", copied: "Copiado!",
+    textPlaceholder: "Digite seu texto",
+    codePlaceholder: (f: string) => `Digite o texto em ${f}`,
   },
   ja: {
     name: "日本語", text: "テキスト", format: "形式",
@@ -38,6 +44,8 @@ export const dictionaries = {
     translateTo: "翻訳先", noTranslate: "翻訳しない",
     translateError: "翻訳できませんでした",
     copy: "コピー", copied: "コピーしました",
+    textPlaceholder: "テキストを入力",
+    codePlaceholder: (f: string) => `${f}のテキストを入力`,
   },
   de: {
     name: "Deutsch", text: "Text", format: "Format",
@@ -48,6 +56,8 @@ export const dictionaries = {
     translateTo: "Übersetzen in", noTranslate: "Nicht übersetzen",
     translateError: "Übersetzung fehlgeschlagen",
     copy: "Kopieren", copied: "Kopiert!",
+    textPlaceholder: "Text eingeben",
+    codePlaceholder: (f: string) => `Text in ${f} eingeben`,
   },
   it: {
     name: "Italiano", text: "Testo", format: "Formato",
@@ -58,6 +68,8 @@ export const dictionaries = {
     translateTo: "Traduci in", noTranslate: "Non tradurre",
     translateError: "Traduzione non riuscita",
     copy: "Copia", copied: "Copiato!",
+    textPlaceholder: "Inserisci il testo",
+    codePlaceholder: (f: string) => `Inserisci il testo in ${f}`,
   },
 };
 

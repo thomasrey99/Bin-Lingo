@@ -89,6 +89,7 @@ textarea {
   border: 1px solid var(--dim);
   resize: none;
 }
+textarea::placeholder { color: var(--dim); }
 textarea:focus {
   outline: none;
   border-color: var(--green);
