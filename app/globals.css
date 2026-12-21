@@ -17,7 +17,6 @@ body {
   font-family: var(--font-mono), monospace;
 }
 
-/* líneas de escaneo */
 body::after {
   content: "";
   position: fixed;
@@ -30,8 +29,13 @@ main {
   width: min(1100px, 100%);
   padding: 2rem 1rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas: "title title" "tlabel blabel" "text bits" "message message";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "thead chead"
+    "text bits"
+    "translation translation"
+    "message message";
   gap: 0.75rem 1.25rem;
 }
 
@@ -41,54 +45,63 @@ h1 {
   font: 400 clamp(3rem, 8vw, 5rem) var(--font-display), monospace;
   text-shadow: 0 0 12px var(--green);
 }
-
 h1::before { content: "> "; }
-
-h1::after {
-  content: "_";
-  animation: blink 1s steps(1) infinite;
-}
-
+h1::after { content: "_"; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.head-text { grid-area: thead; }
+.head-code { grid-area: chead; }
 
 label { font-size: 1.1rem; }
 label::before { content: "$ "; color: var(--dim); }
-label[for="text"] { grid-area: tlabel; }
-label[for="bits"] { grid-area: blabel; }
-#text { grid-area: text; }
-#bits { grid-area: bits; }
-#message { grid-area: message; min-height: 1.5em; margin: 0; }
+label.to::before { content: none; }
+
+select {
+  width: 12rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: var(--green);
+  background: #020c06;
+  border: 1px solid var(--dim);
+}
 
 textarea {
   width: 100%;
-  min-height: 340px;
+  height: 340px;
   padding: 1rem;
   font: 1.15rem/1.6 var(--font-mono), monospace;
   color: var(--green);
   caret-color: var(--green);
   background: #020c06;
   border: 1px solid var(--dim);
-  resize: vertical;
+  resize: none;
 }
-
 textarea:focus {
   outline: none;
   border-color: var(--green);
   box-shadow: 0 0 16px rgb(57 255 106 / 0.45);
 }
-
 textarea[aria-invalid="true"] { border-color: var(--error); }
 textarea[aria-invalid="true"] ~ #message { color: var(--error); }
 
-@media (max-width: 640px) {
-  main {
-    grid-template-columns: 1fr;
-    grid-template-areas: "title" "tlabel" "text" "blabel" "bits" "message";
-  }
-}
+#text { grid-area: text; }
+#bits { grid-area: bits; }
+#message { grid-area: message; min-height: 1.5em; margin: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  h1::after { animation: none; }
+.translation {
+  grid-area: translation;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--green);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -100,17 +113,19 @@ footer {
   margin-top: 1.5rem;
   color: var(--dim);
 }
-
-footer a {
-  color: var(--green);
-  text-decoration: none;
-}
-
+footer a { color: var(--green); text-decoration: none; }
 footer a::before { content: "["; }
 footer a::after { content: "]"; }
+footer a:hover, footer a:focus-visible { text-shadow: 0 0 10px var(--green); text-decoration: underline; }
 
-footer a:hover,
-footer a:focus-visible {
-  text-shadow: 0 0 10px var(--green);
-  text-decoration: underline;
+@media (max-width: 640px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "thead" "text" "translation" "chead" "bits" "message";
+  }
+  textarea { height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1::after { animation: none; }
 }

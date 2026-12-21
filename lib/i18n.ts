@@ -1,0 +1,58 @@
+export const dictionaries = {
+  es: {
+    name: "Español", text: "Texto", format: "Formato",
+    formats: { binary: "Binario", hex: "Hexadecimal", decimal: "Decimal", base64: "Base64" },
+    incomplete: (n: number) => `Caracteres que faltan: ${n}`,
+    chars: "Hay caracteres no válidos para este formato",
+    utf8: "Los bytes no forman un texto válido",
+    translateTo: "Traducir a", noTranslate: "Sin traducir",
+    translateError: "No se pudo traducir",
+  },
+  en: {
+    name: "English", text: "Text", format: "Format",
+    formats: { binary: "Binary", hex: "Hexadecimal", decimal: "Decimal", base64: "Base64" },
+    incomplete: (n: number) => `Missing characters: ${n}`,
+    chars: "Some characters are not valid for this format",
+    utf8: "The bytes do not form valid text",
+    translateTo: "Translate to", noTranslate: "No translation",
+    translateError: "Translation failed",
+  },
+  pt: {
+    name: "Português", text: "Texto", format: "Formato",
+    formats: { binary: "Binário", hex: "Hexadecimal", decimal: "Decimal", base64: "Base64" },
+    incomplete: (n: number) => `Caracteres faltando: ${n}`,
+    chars: "Há caracteres inválidos para este formato",
+    utf8: "Os bytes não formam um texto válido",
+    translateTo: "Traduzir para", noTranslate: "Sem tradução",
+    translateError: "Não foi possível traduzir",
+  },
+  ja: {
+    name: "日本語", text: "テキスト", format: "形式",
+    formats: { binary: "2進数", hex: "16進数", decimal: "10進数", base64: "Base64" },
+    incomplete: (n: number) => `不足している文字数: ${n}`,
+    chars: "この形式では使えない文字があります",
+    utf8: "バイト列が正しいテキストになりません",
+    translateTo: "翻訳先", noTranslate: "翻訳しない",
+    translateError: "翻訳できませんでした",
+  },
+  de: {
+    name: "Deutsch", text: "Text", format: "Format",
+    formats: { binary: "Binär", hex: "Hexadezimal", decimal: "Dezimal", base64: "Base64" },
+    incomplete: (n: number) => `Fehlende Zeichen: ${n}`,
+    chars: "Einige Zeichen sind für dieses Format ungültig",
+    utf8: "Die Bytes ergeben keinen gültigen Text",
+    translateTo: "Übersetzen in", noTranslate: "Nicht übersetzen",
+    translateError: "Übersetzung fehlgeschlagen",
+  },
+  it: {
+    name: "Italiano", text: "Testo", format: "Formato",
+    formats: { binary: "Binario", hex: "Esadecimale", decimal: "Decimale", base64: "Base64" },
+    incomplete: (n: number) => `Caratteri mancanti: ${n}`,
+    chars: "Alcuni caratteri non sono validi per questo formato",
+    utf8: "I byte non formano un testo valido",
+    translateTo: "Traduci in", noTranslate: "Non tradurre",
+    translateError: "Traduzione non riuscita",
+  },
+};
+
+export type Lang = keyof typeof dictionaries;

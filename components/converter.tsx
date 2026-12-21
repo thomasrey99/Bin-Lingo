@@ -1,51 +1,124 @@
 "use client";
 
-import { useState } from "react";
-import { decode, encode, type DecodeResult } from "@/lib/binary";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { codecs, decode, encode, type CodecId } from "@/lib/codecs";
+import { dictionaries, type Lang } from "@/lib/i18n";
 
-type State = { source: "text" | "bits"; value: string; lastText: string };
+type State = { source: "text" | "code"; value: string; lastText: string };
+const langs = Object.keys(dictionaries) as Lang[];
 
-function errorMessage(result: DecodeResult | null): string {
-  if (!result || result.status === "ok") return "";
-  if (result.status === "incomplete") return `Faltan ${result.missingBits} bits`;
-  return result.reason === "chars"
-    ? "Usa solo ceros, unos y espacios"
-    : "Los bytes no forman un texto válido";
+const subscribe = () => () => {};
+function browserLang(): Lang {
+  const code = navigator.language.slice(0, 2);
+  return langs.find((l) => l === code) ?? "en";
 }
 
 export default function Converter() {
+  const [format, setFormat] = useState<CodecId>("binary");
   const [state, setState] = useState<State>({ source: "text", value: "", lastText: "" });
+  const [target, setTarget] = useState<Lang | "">("");
+  const [cache, setCache] = useState<Record<string, string>>({});
+  const [failedKey, setFailedKey] = useState("");
+  const lang = useSyncExternalStore<Lang>(subscribe, browserLang, () => "es");
+  const t = dictionaries[lang];
 
-  const result = state.source === "bits" ? decode(state.value) : null;
   const text = state.source === "text" ? state.value : state.lastText;
-  const bits = state.source === "bits" ? state.value : encode(state.value);
-  const message = errorMessage(result);
+  const needs = target !== "" && text.trim() !== "";
+  const key = `${target}|${text}`;
+  const failed = failedKey === key;
+  const output = needs ? (cache[key] ?? (failed ? text : "")) : text;
+
+  const result = state.source === "code" ? decode(format, state.value) : null;
+  const code = state.source === "code" ? state.value : encode(format, output);
+
+  let message = "";
+  if (result?.status === "incomplete") message = t.incomplete(result.missing);
+  if (result?.status === "invalid") message = t[result.reason];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    if (!needs || cache[key] !== undefined) return;
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      setFailedKey("");
+      try {
+        const res = await fetch("/api/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, lang: target }),
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        setCache((prev) => ({ ...prev, [key]: data.text }));
+      } catch {
+        if (!controller.signal.aborted) setFailedKey(key);
+      }
+    }, 800);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [key, needs, text, target, cache]);
 
   function handleText(value: string) {
     setState({ source: "text", value, lastText: value });
   }
 
-  function handleBits(value: string) {
-    const decoded = decode(value);
-    setState({
-      source: "bits",
-      value,
-      lastText: decoded.status === "ok" ? decoded.text : text,
-    });
+  function handleCode(value: string) {
+    const decoded = decode(format, value);
+    setState({ source: "code", value, lastText: decoded.status === "ok" ? decoded.text : text });
+  }
+
+  function handleFormat(next: CodecId) {
+    setFormat(next);
+    handleText(text);
   }
 
   return (
     <main>
       <h1>BinLingo</h1>
 
-      <label htmlFor="text">Texto</label>
+      <div className="head head-text">
+        <label htmlFor="text">{t.text}</label>
+        <label className="to">
+          {t.translateTo}{" "}
+          <select value={target} onChange={(e) => setTarget(e.target.value as Lang | "")}>
+            <option value="">{t.noTranslate}</option>
+            {langs.map((id) => (
+              <option key={id} value={id}>{dictionaries[id].name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
       <textarea id="text" value={text} onChange={(e) => handleText(e.target.value)} />
 
-      <label htmlFor="bits">Binario</label>
+      {needs && (
+        <p className="translation" aria-live="polite">
+          {cache[key] ?? (failed ? t.translateError : "...")}
+        </p>
+      )}
+
+      <div className="head head-code">
+        <label htmlFor="bits">{t.format}</label>
+        <select value={format} aria-label={t.format}
+          onChange={(e) => handleFormat(e.target.value as CodecId)}>
+          {(Object.keys(codecs) as CodecId[]).map((id) => (
+            <option key={id} value={id}>{t.formats[id]}</option>
+          ))}
+        </select>
+      </div>
+
       <textarea
         id="bits"
-        value={bits}
-        onChange={(e) => handleBits(e.target.value)}
+        value={code}
+        onChange={(e) => handleCode(e.target.value)}
         aria-invalid={result?.status === "invalid"}
         aria-describedby="message"
       />
@@ -54,12 +127,8 @@ export default function Converter() {
 
       <footer>
         by Thomas Rey
-        <a href="https://portfolio-thomas-sigma.vercel.app/es" target="_blank" rel="noopener noreferrer">
-          portfolio
-        </a>
-        <a href="https://www.linkedin.com/in/thomas-rey-39099021b/" target="_blank" rel="noopener noreferrer">
-          linkedin
-        </a>
+        <a href="https://TU-PORTFOLIO.com" target="_blank" rel="noopener noreferrer">portfolio</a>
+        <a href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener noreferrer">linkedin</a>
       </footer>
     </main>
   );
